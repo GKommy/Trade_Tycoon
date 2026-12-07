@@ -2,7 +2,7 @@
 
 ## Study
 **Title:** Beyond Playing the Game: Social Interaction and Contextualisation in Simulation-Based Business Learning  
-**Journal:** *Acta Psychologica* (Manuscript Number: ACTPSY-D-26-13909)
+**Journal:** *Acta Psychologica* 
 
 ## Contents
 1. `Trade_Tycoon_AnonymisedSurvey.xlsx` — Unified anonymised English Excel workbook containing three sheets:
