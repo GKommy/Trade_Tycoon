@@ -18,7 +18,7 @@ Computes and prints all manuscript statistical results derived from the public w
   - Paired pre-post t tests, Wilcoxon signed-rank tests, 10,000-resample bootstrap 95% CIs for
     mean gains and Cohen's dz, and Holm-adjusted item-level paired tests (Table 5, Section 4.1)
   - Baseline-adjusted path models (Equations 1-3) with HC3 standard errors, 95% CIs, VIFs,
-    Shapiro-Wilk residual tests, 10,000-resample bootstrap indirect and direct 95% CIs,
+    Shapiro-Wilk residual tests, 10000-resample bootstrap indirect and direct 95% CIs,
     SI minus PGA direct slope contrast, and ANCOVA equivalence (Table 6, Section 4.2)
   - Exploratory domain-specific path models and same-participant cross-domain indirect
     difference bootstrap 95% CI (Table 7, Section 4.3)
@@ -26,10 +26,6 @@ Computes and prints all manuscript statistical results derived from the public w
     integer-sum rank regression, short-interval wave exclusion (N = 33), leave-one-wave-out
     across all 6 waves (including Wave 6 excluded, N = 29), leave-one-participant-out ranges,
     raw-gain model without baseline adjustment, and precision/MDE diagnostics (Table 8, Section 4.4)
-
-Usage:
-    python reproduce_manuscript_analyses.py
-    python reproduce_manuscript_analyses.py --save-json results.json
 """
 import argparse
 import json
