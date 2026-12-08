@@ -18,7 +18,7 @@ Computes and prints all manuscript statistical results derived from the public w
   - Paired pre-post t tests, Wilcoxon signed-rank tests, 10,000-resample bootstrap 95% CIs for
     mean gains and Cohen's dz, and Holm-adjusted item-level paired tests (Table 5, Section 4.1)
   - Baseline-adjusted path models (Equations 1-3) with HC3 standard errors, 95% CIs, VIFs,
-    Shapiro-Wilk residual tests, 10000-resample bootstrap indirect and direct 95% CIs,
+    Shapiro-Wilk residual tests, 10,000-resample bootstrap indirect and direct 95% CIs,
     SI minus PGA direct slope contrast, and ANCOVA equivalence (Table 6, Section 4.2)
   - Exploratory domain-specific path models and same-participant cross-domain indirect
     difference bootstrap 95% CI (Table 7, Section 4.3)
@@ -26,6 +26,10 @@ Computes and prints all manuscript statistical results derived from the public w
     integer-sum rank regression, short-interval wave exclusion (N = 33), leave-one-wave-out
     across all 6 waves (including Wave 6 excluded, N = 29), leave-one-participant-out ranges,
     raw-gain model without baseline adjustment, and precision/MDE diagnostics (Table 8, Section 4.4)
+
+Usage:
+    python reproduce_manuscript_analyses.py
+    python reproduce_manuscript_analyses.py --save-json results.json
 """
 import argparse
 import json
@@ -232,9 +236,6 @@ def run_all():
     for w, g in df.groupby("collection_wave", sort=True):
         waves.append({
             "wave": w, "date": g["collection_date"].iloc[0], "n": int(len(g)),
-            "median_interval_min": float(g["pre_post_interval_minutes"].median()),
-            "min_interval_min": float(g["pre_post_interval_minutes"].min()),
-            "max_interval_min": float(g["pre_post_interval_minutes"].max()),
         })
     results["sample"] = {
         "n_primary": int(len(df)),
@@ -574,8 +575,7 @@ def print_report(res):
     print(f"Primary matched sample: N = {s['n_primary']} | Unmatched pre-game baseline: n = {s['n_unmatched_pre']}")
     print(f"Gender: {s['gender_counts']} | Prior board-game experience: {s['exp_counts']}")
     for w in s["waves"]:
-        print(f"  {w['wave']} ({w['date']}): n = {w['n']:2d} | interval median = {w['median_interval_min']:.2f} min "
-              f"(range {w['min_interval_min']:.2f}-{w['max_interval_min']:.2f})")
+        print(f"  {w['wave']} ({w['date']}): n = {w['n']:2d}")
     print("\nBaseline Attrition (Matched n = 42 vs. Unmatched Pre n = 16):")
     for nm, a in res["attrition"].items():
         print(f"  {nm:14s}: matched M={a['matched_mean']:.2f} ({a['matched_sd']:.2f}) vs. "
